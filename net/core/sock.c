@@ -2805,7 +2805,6 @@ void sk_stop_timer(struct sock *sk, struct timer_list* timer)
 }
 EXPORT_SYMBOL(sk_stop_timer);
 
-void sock_init_data(struct socket *sock, struct sock *sk)
 void sk_stop_timer_sync(struct sock *sk, struct timer_list *timer)
 {
 	if (del_timer_sync(timer))
