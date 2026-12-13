@@ -5389,7 +5389,14 @@ static int fg_psy_get_property(struct power_supply *psy,
 		pval->intval = chip->dt.ffc_ki_coeff_med_hi_chg_thr_ma;
 		break;
 	default:
-		pr_err("unsupported property %d\n", psp);
+		/*
+		 * The power supply core probes SCOPE and ONLINE on every
+		 * supply from power_supply_is_system_supplied(); don't log
+		 * those generic queries.
+		 */
+		if (psp != POWER_SUPPLY_PROP_SCOPE &&
+		    psp != POWER_SUPPLY_PROP_ONLINE)
+			pr_err("unsupported property %d\n", psp);
 		rc = -EINVAL;
 		break;
 	}
